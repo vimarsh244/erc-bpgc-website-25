@@ -1,127 +1,86 @@
-@import "tailwindcss";
-/* @import "tw-animate-css"; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@custom-variant dark (&:is(.dark *));
+@layer base {
+  :root {
+    /* Light mode - Sketch paper aesthetic with blue tones */
+    --background: 240 5% 98%;
+    --foreground: 240 10% 20%;
+    --card: 240 2% 99%;
+    --card-foreground: 240 10% 20%;
+    --popover: 240 2% 99%;
+    --popover-foreground: 240 10% 20%;
+    /* Changed primary from orange to cyan/blue */
+    --primary: 220 18% 50%;
+    --primary-foreground: 240 2% 99%;
+    /* Changed secondary from purple to deeper blue */
+    --secondary: 240 15% 45%;
+    --secondary-foreground: 240 2% 99%;
+    --muted: 240 10% 92%;
+    --muted-foreground: 240 10% 50%;
+    /* Changed accent to bright cyan */
+    --accent: 200 20% 65%;
+    --accent-foreground: 240 10% 15%;
+    --destructive: 25 22% 55%;
+    --destructive-foreground: 240 2% 99%;
+    --border: 240 20% 75%;
+    --input: 240 10% 85%;
+    --ring: 220 18% 50%;
+    --chart-1: 220 18% 50%;
+    --chart-2: 240 15% 45%;
+    --chart-3: 200 16% 60%;
+    --chart-4: 260 18% 55%;
+    --chart-5: 180 18% 50%;
+    --radius: 0.25rem;
+    --sidebar: 240 5% 96%;
+    --sidebar-foreground: 240 10% 20%;
+    --sidebar-primary: 220 18% 50%;
+    --sidebar-primary-foreground: 240 2% 99%;
+    --sidebar-accent: 240 10% 92%;
+    --sidebar-accent-foreground: 240 10% 20%;
+    --sidebar-border: 240 20% 75%;
+    --sidebar-ring: 220 18% 50%;
+  }
 
-:root {
-  /* Light mode - Sketch paper aesthetic with blue tones */
-  --background: oklch(0.98 0.005 240);
-  --foreground: oklch(0.2 0.01 240);
-  --card: oklch(0.99 0.002 240);
-  --card-foreground: oklch(0.2 0.01 240);
-  --popover: oklch(0.99 0.002 240);
-  --popover-foreground: oklch(0.2 0.01 240);
-  /* Changed primary from orange to cyan/blue */
-  --primary: oklch(0.5 0.18 220);
-  --primary-foreground: oklch(0.99 0.002 240);
-  /* Changed secondary from purple to deeper blue */
-  --secondary: oklch(0.45 0.15 240);
-  --secondary-foreground: oklch(0.99 0.002 240);
-  --muted: oklch(0.92 0.01 240);
-  --muted-foreground: oklch(0.5 0.01 240);
-  /* Changed accent to bright cyan */
-  --accent: oklch(0.65 0.2 200);
-  --accent-foreground: oklch(0.15 0.01 240);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0.002 240);
-  --border: oklch(0.75 0.02 240);
-  --input: oklch(0.85 0.01 240);
-  --ring: oklch(0.5 0.18 220);
-  --chart-1: oklch(0.5 0.18 220);
-  --chart-2: oklch(0.45 0.15 240);
-  --chart-3: oklch(0.6 0.16 200);
-  --chart-4: oklch(0.55 0.18 260);
-  --chart-5: oklch(0.5 0.18 180);
-  --radius: 0.25rem;
-  --sidebar: oklch(0.96 0.005 240);
-  --sidebar-foreground: oklch(0.2 0.01 240);
-  --sidebar-primary: oklch(0.5 0.18 220);
-  --sidebar-primary-foreground: oklch(0.99 0.002 240);
-  --sidebar-accent: oklch(0.92 0.01 240);
-  --sidebar-accent-foreground: oklch(0.2 0.01 240);
-  --sidebar-border: oklch(0.75 0.02 240);
-  --sidebar-ring: oklch(0.5 0.18 220);
-}
-
-.dark {
-  /* Dark mode - Blueprint aesthetic with blue tones */
-  --background: oklch(0.15 0.02 240);
-  --foreground: oklch(0.95 0.01 240);
-  --card: oklch(0.18 0.02 240);
-  --card-foreground: oklch(0.95 0.01 240);
-  --popover: oklch(0.18 0.02 240);
-  --popover-foreground: oklch(0.95 0.01 240);
-  /* Brighter cyan for dark mode primary */
-  --primary: oklch(0.7 0.2 200);
-  --primary-foreground: oklch(0.15 0.02 240);
-  /* Electric blue for secondary */
-  --secondary: oklch(0.6 0.18 220);
-  --secondary-foreground: oklch(0.15 0.02 240);
-  --muted: oklch(0.25 0.02 240);
-  --muted-foreground: oklch(0.7 0.01 240);
-  /* Bright cyan accent */
-  --accent: oklch(0.75 0.22 200);
-  --accent-foreground: oklch(0.15 0.02 240);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.95 0.01 240);
-  --border: oklch(0.35 0.02 240);
-  --input: oklch(0.25 0.02 240);
-  --ring: oklch(0.7 0.2 200);
-  --chart-1: oklch(0.7 0.2 200);
-  --chart-2: oklch(0.6 0.18 220);
-  --chart-3: oklch(0.65 0.18 180);
-  --chart-4: oklch(0.6 0.18 260);
-  --chart-5: oklch(0.65 0.2 160);
-  --sidebar: oklch(0.18 0.02 240);
-  --sidebar-foreground: oklch(0.95 0.01 240);
-  --sidebar-primary: oklch(0.7 0.2 200);
-  --sidebar-primary-foreground: oklch(0.15 0.02 240);
-  --sidebar-accent: oklch(0.25 0.02 240);
-  --sidebar-accent-foreground: oklch(0.95 0.01 240);
-  --sidebar-border: oklch(0.35 0.02 240);
-  --sidebar-ring: oklch(0.7 0.2 200);
-}
-
-@theme inline {
-  --font-sans: "Geist", system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Courier New", monospace;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  .dark {
+    /* Dark mode - Blueprint aesthetic with blue tones */
+    --background: 240 20% 15%;
+    --foreground: 240 10% 95%;
+    --card: 240 20% 18%;
+    --card-foreground: 240 10% 95%;
+    --popover: 240 20% 18%;
+    --popover-foreground: 240 10% 95%;
+    /* Brighter cyan for dark mode primary */
+    --primary: 200 20% 70%;
+    --primary-foreground: 240 20% 15%;
+    /* Electric blue for secondary */
+    --secondary: 220 18% 60%;
+    --secondary-foreground: 240 20% 15%;
+    --muted: 240 20% 25%;
+    --muted-foreground: 240 10% 70%;
+    /* Bright cyan accent */
+    --accent: 200 22% 75%;
+    --accent-foreground: 240 20% 15%;
+    --destructive: 25 22% 60%;
+    --destructive-foreground: 240 10% 95%;
+    --border: 240 20% 35%;
+    --input: 240 20% 25%;
+    --ring: 200 20% 70%;
+    --chart-1: 200 20% 70%;
+    --chart-2: 220 18% 60%;
+    --chart-3: 180 18% 65%;
+    --chart-4: 260 18% 60%;
+    --chart-5: 160 20% 65%;
+    --sidebar: 240 20% 18%;
+    --sidebar-foreground: 240 10% 95%;
+    --sidebar-primary: 200 20% 70%;
+    --sidebar-primary-foreground: 240 20% 15%;
+    --sidebar-accent: 240 20% 25%;
+    --sidebar-accent-foreground: 240 10% 95%;
+    --sidebar-border: 240 20% 35%;
+    --sidebar-ring: 200 20% 70%;
+  }
 }
 
 @layer base {
