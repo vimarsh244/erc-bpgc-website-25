@@ -1,0 +1,405 @@
+@import "tailwindcss";
+/* @import "tw-animate-css"; */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light mode - Sketch paper aesthetic with blue tones */
+  --background: oklch(0.98 0.005 240);
+  --foreground: oklch(0.2 0.01 240);
+  --card: oklch(0.99 0.002 240);
+  --card-foreground: oklch(0.2 0.01 240);
+  --popover: oklch(0.99 0.002 240);
+  --popover-foreground: oklch(0.2 0.01 240);
+  /* Changed primary from orange to cyan/blue */
+  --primary: oklch(0.5 0.18 220);
+  --primary-foreground: oklch(0.99 0.002 240);
+  /* Changed secondary from purple to deeper blue */
+  --secondary: oklch(0.45 0.15 240);
+  --secondary-foreground: oklch(0.99 0.002 240);
+  --muted: oklch(0.92 0.01 240);
+  --muted-foreground: oklch(0.5 0.01 240);
+  /* Changed accent to bright cyan */
+  --accent: oklch(0.65 0.2 200);
+  --accent-foreground: oklch(0.15 0.01 240);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0.002 240);
+  --border: oklch(0.75 0.02 240);
+  --input: oklch(0.85 0.01 240);
+  --ring: oklch(0.5 0.18 220);
+  --chart-1: oklch(0.5 0.18 220);
+  --chart-2: oklch(0.45 0.15 240);
+  --chart-3: oklch(0.6 0.16 200);
+  --chart-4: oklch(0.55 0.18 260);
+  --chart-5: oklch(0.5 0.18 180);
+  --radius: 0.25rem;
+  --sidebar: oklch(0.96 0.005 240);
+  --sidebar-foreground: oklch(0.2 0.01 240);
+  --sidebar-primary: oklch(0.5 0.18 220);
+  --sidebar-primary-foreground: oklch(0.99 0.002 240);
+  --sidebar-accent: oklch(0.92 0.01 240);
+  --sidebar-accent-foreground: oklch(0.2 0.01 240);
+  --sidebar-border: oklch(0.75 0.02 240);
+  --sidebar-ring: oklch(0.5 0.18 220);
+}
+
+.dark {
+  /* Dark mode - Blueprint aesthetic with blue tones */
+  --background: oklch(0.15 0.02 240);
+  --foreground: oklch(0.95 0.01 240);
+  --card: oklch(0.18 0.02 240);
+  --card-foreground: oklch(0.95 0.01 240);
+  --popover: oklch(0.18 0.02 240);
+  --popover-foreground: oklch(0.95 0.01 240);
+  /* Brighter cyan for dark mode primary */
+  --primary: oklch(0.7 0.2 200);
+  --primary-foreground: oklch(0.15 0.02 240);
+  /* Electric blue for secondary */
+  --secondary: oklch(0.6 0.18 220);
+  --secondary-foreground: oklch(0.15 0.02 240);
+  --muted: oklch(0.25 0.02 240);
+  --muted-foreground: oklch(0.7 0.01 240);
+  /* Bright cyan accent */
+  --accent: oklch(0.75 0.22 200);
+  --accent-foreground: oklch(0.15 0.02 240);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.95 0.01 240);
+  --border: oklch(0.35 0.02 240);
+  --input: oklch(0.25 0.02 240);
+  --ring: oklch(0.7 0.2 200);
+  --chart-1: oklch(0.7 0.2 200);
+  --chart-2: oklch(0.6 0.18 220);
+  --chart-3: oklch(0.65 0.18 180);
+  --chart-4: oklch(0.6 0.18 260);
+  --chart-5: oklch(0.65 0.2 160);
+  --sidebar: oklch(0.18 0.02 240);
+  --sidebar-foreground: oklch(0.95 0.01 240);
+  --sidebar-primary: oklch(0.7 0.2 200);
+  --sidebar-primary-foreground: oklch(0.15 0.02 240);
+  --sidebar-accent: oklch(0.25 0.02 240);
+  --sidebar-accent-foreground: oklch(0.95 0.01 240);
+  --sidebar-border: oklch(0.35 0.02 240);
+  --sidebar-ring: oklch(0.7 0.2 200);
+}
+
+@theme inline {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Courier New", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Sketch/Doodle effects */
+@keyframes sketch-draw {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sketch-line {
+  stroke-dasharray: 1000;
+  animation: sketch-draw 2s ease-in-out forwards;
+}
+
+/* Blueprint grid background */
+.blueprint-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Mech panel effect */
+.mech-panel {
+  position: relative;
+  border: 2px solid currentColor;
+  background: linear-gradient(135deg, transparent 10px, var(--color-card) 0);
+}
+
+/* Caution stripes */
+.caution-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-primary),
+    var(--color-primary) 10px,
+    var(--color-background) 10px,
+    var(--color-background) 20px
+  );
+}
+
+/* Hand-drawn button effect */
+.sketch-button {
+  position: relative;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  filter: url(#sketch-filter);
+}
+
+/* Wobble animation for doodle feel */
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(0.5deg);
+  }
+  75% {
+    transform: rotate(-0.5deg);
+  }
+}
+
+.doodle-wobble:hover {
+  animation: wobble 0.5s ease-in-out;
+}
+
+/* Rivet/screw decoration */
+.rivet {
+  position: relative;
+}
+
+.rivet::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-muted-foreground);
+  border: 1px solid var(--color-border);
+}
+
+/* Technical drawing lines */
+.tech-line {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5, 5;
+}
+
+/* Essential animations to replace tw-animate-css */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-to-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes caret-blink {
+  0%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 50% {
+    opacity: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+.animate-in {
+  animation: fade-in 0.15s ease;
+}
+
+.animate-out {
+  animation: fade-out 0.15s ease;
+}
+
+.fade-in-0 {
+  animation: fade-in 0.15s ease;
+}
+
+.fade-out-0 {
+  animation: fade-out 0.15s ease;
+}
+
+.zoom-in-95 {
+  animation: zoom-in 0.15s ease;
+}
+
+.zoom-out-95 {
+  animation: zoom-out 0.15s ease;
+}
+
+.slide-in-from-top-2 {
+  animation: slide-in-from-top 0.15s ease;
+  transform: translateY(-0.5rem);
+}
+
+.slide-in-from-bottom-2 {
+  animation: slide-in-from-bottom 0.15s ease;
+  transform: translateY(0.5rem);
+}
+
+.slide-in-from-left-2 {
+  animation: slide-in-from-left 0.15s ease;
+  transform: translateX(-0.5rem);
+}
+
+.slide-in-from-right-2 {
+  animation: slide-in-from-right 0.15s ease;
+  transform: translateX(0.5rem);
+}
+
+.slide-out-to-right-full {
+  animation: slide-out-to-right 0.15s ease;
+}
+
+.slide-in-from-top-full {
+  animation: slide-in-from-top 0.15s ease;
+}
+
+.slide-in-from-bottom-full {
+  animation: slide-in-from-bottom 0.15s ease;
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.25s ease-out infinite;
+}
