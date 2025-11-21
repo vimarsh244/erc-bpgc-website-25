@@ -4,7 +4,23 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    // Enable optimization in production, disable for development/static export if needed
+    unoptimized: process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true',
+    
+    // Image optimization configuration
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    
+    // Remote patterns for external images (if needed)
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**.githubusercontent.com',
+      },
+      // Add more patterns as needed for external image sources
+    ],
   },
 }
 

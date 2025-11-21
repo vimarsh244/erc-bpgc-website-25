@@ -221,30 +221,32 @@ export default function OutreachPage() {
             {/* Mini Projects */}
             <AccordionItem value="mini-projects" className="mech-panel border-2 rounded-lg px-4">
               <AccordionTrigger className="text-xl font-mono hover:no-underline">Mini Projects</AccordionTrigger>
-              <AccordionContent className="pt-4">
-                <p className="text-muted-foreground mb-4">
-                  The best way to learn is to get your hands dirty. Keeping this in mind, we have prepared a set of
-                  mini-projects for you to dive into the field of robotics. Together, the projects cover a wide variety
-                  of fields so that there is something to try, no matter what your area of interest.
-                </p>
-                <p className="text-muted-foreground mb-4">
-                  The projects are designed to be completed in 5-6 weeks in small teams. Each project has been allotted
-                  ERC members as mentors. Every week, you will be given resources to learn about and practice a concept
-                  required to complete the project. The mentors will be there to solve your doubts and help you
-                  troubleshoot. They will also hold weekly meetings to take project updates and help out with any
-                  problems.
-                </p>
-                <p className="text-muted-foreground mb-4">
-                  <strong>Mini project registrations are now closed.</strong>
-                </p>
-                <p className="text-muted-foreground">
-                  However, you can still attempt any of them to get started with robotics! Read about the available
-                  projects{" "}
-                  <a href="/mini-projects" className="text-primary hover:underline">
-                    here
-                  </a>
-                  . Get in touch with any of the ERC Members for more information or guidance.
-                </p>
+              <AccordionContent className="space-y-6 pt-4">
+                <div>
+                  <p className="text-muted-foreground mb-4">
+                    The best way to learn is to get your hands dirty. Keeping this in mind, we have prepared a set of
+                    mini-projects for you to dive into the field of robotics. Together, the projects cover a wide variety
+                    of fields so that there is something to try, no matter what your area of interest.
+                  </p>
+                  <p className="text-muted-foreground mb-4">
+                    The projects are designed to be completed in 5-6 weeks in small teams. Each project has been allotted
+                    ERC members as mentors. Every week, you will be given resources to learn about and practice a concept
+                    required to complete the project. The mentors will be there to solve your doubts and help you
+                    troubleshoot. They will also hold weekly meetings to take project updates and help out with any
+                    problems.
+                  </p>
+                  <p className="text-muted-foreground mb-4">
+                    <strong>Mini project registrations are now closed.</strong>
+                  </p>
+                  <p className="text-muted-foreground">
+                    However, you can still attempt any of them to get started with robotics! Read about the available
+                    projects{" "}
+                    <a href="/mini-projects" className="text-primary hover:underline">
+                      here
+                    </a>
+                    . Get in touch with any of the ERC Members for more information or guidance.
+                  </p>
+                </div>
               </AccordionContent>
             </AccordionItem>
           </Accordion>

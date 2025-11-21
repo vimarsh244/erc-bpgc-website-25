@@ -1,10 +1,39 @@
 import Link from "next/link"
-import { ArrowRight, Cpu, Zap, Users, Calendar } from "lucide-react"
+import { ArrowRight, Cpu, Zap, Users, Calendar, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { MechCorner } from "@/components/mech-corner"
 import { AnimatedTitle } from "@/components/animated-title"
 import CircuitBackground from "@/components/circuit-background"
+import Image from "next/image"
+
+const featuredProjects = [
+  {
+    slug: "spiderbot",
+    title: "SpiderBot",
+    image: "/img/projects/spiderbot.jpg",
+    teamLeads: "Garv Gupta | Adarsh Gopalakrishnan | Akshat Tubki",
+    description: "A six-legged round body Hexapod designed to study and develop walking gaits, trajectories and controllers for traversing any terrain.",
+    status: "Ongoing",
+  },
+  {
+    slug: "vulcan",
+    title: "Vulcan",
+    image: "/img/projects/vulcan.jpeg",
+    teamLeads: "Parth Shah | Ritwik Sharma | Sharvil Potdar",
+    description: "A humanoid head being built to replicate human-like features such as blinking, eye contact, and mouth movement while speaking.",
+    status: "Ongoing",
+  },
+  {
+    slug: "snakebot",
+    title: "SnakeBot",
+    image: "/img/projects/SnakeBot_v1.jpeg",
+    teamLeads: "Harsh Jain | Hritik Joglekar",
+    description: "A modular, wheel-less robot with universal joints giving 2 DOF at each joint, designed to implement various snake-like motions.",
+    status: "Ongoing",
+  },
+]
 
 export default function Home() {
   return (
@@ -108,47 +137,42 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Autonomous Rover",
-                category: "Robotics",
-                description: "Self-navigating robot with computer vision and obstacle avoidance",
-              },
-              {
-                title: "Smart Home System",
-                category: "IoT",
-                description: "IoT-based home automation with voice control and mobile app",
-              },
-              {
-                title: "Drone Swarm",
-                category: "Aerial",
-                description: "Coordinated multi-drone system for aerial photography",
-              },
-            ].map((project, index) => (
-              <Card
-                key={index}
-                className="relative mech-panel border-2 hover:border-secondary transition-all group cursor-pointer"
-              >
-                <MechCorner position="top-right" />
-                <div className="aspect-video bg-muted relative overflow-hidden">
-                  <img
-                    src={`/public/${project.title}.jpg`}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-2 right-2">
-                    <span className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-mono font-bold">
-                      {project.category}
-                    </span>
+            {featuredProjects.map((project) => (
+              <Link key={project.slug} href={`/projects/${project.slug}`}>
+                <Card className="mech-panel border-2 hover:border-primary transition-all group relative h-full flex flex-col cursor-pointer">
+                  <MechCorner position="top-left" />
+                  <MechCorner position="bottom-right" />
+
+                  {/* Project Image */}
+                  <div className="aspect-video bg-muted relative overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute top-2 right-2">
+                      <Badge variant="secondary" className="font-mono">
+                        {project.status}
+                      </Badge>
+                    </div>
                   </div>
-                </div>
-                <CardHeader>
-                  <CardTitle className="font-mono group-hover:text-secondary transition-colors">
-                    {project.title}
-                  </CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-              </Card>
+
+                  <CardHeader className="flex-grow">
+                    <CardTitle className="font-mono group-hover:text-primary transition-colors text-xl">
+                      {project.title}
+                    </CardTitle>
+                    <CardDescription className="mt-4">{project.description}</CardDescription>
+                  </CardHeader>
+
+                  <CardContent className="mt-auto">
+                    <Button variant="outline" size="sm" className="w-full sketch-button">
+                      View Details
+                      <ExternalLink className="ml-2 h-4 w-4" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>

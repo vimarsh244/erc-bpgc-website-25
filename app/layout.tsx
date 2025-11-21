@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 import { SketchSVGFilter } from "@/components/sketch-svg-filter"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -47,6 +48,7 @@ export default function RootLayout({
           <SketchSVGFilter />
           <Navigation />
           {children}
+          <Footer />
           <Analytics />
         </ThemeProvider>
       </body>

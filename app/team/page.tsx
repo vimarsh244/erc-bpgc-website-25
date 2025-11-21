@@ -1,8 +1,10 @@
-import { Github, Linkedin, Mail } from "lucide-react"
+import { Github, Linkedin, Mail, Globe } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { MechCorner } from "@/components/mech-corner"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Image from "next/image"
+import { alumniData, type AlumniMember } from "@/lib/alumni-data"
 
 const currentTeam = [
   {
@@ -120,6 +122,53 @@ function TeamMemberCard({ member }: { member: typeof currentTeam[0] }) {
   )
 }
 
+function AlumniMemberCard({ member }: { member: AlumniMember }) {
+  return (
+    <Card className="mech-panel border-2 hover:border-primary transition-all group relative">
+      <MechCorner position="top-left" />
+      <MechCorner position="bottom-right" />
+
+      {/* Member Image */}
+      <div className="aspect-square bg-muted relative overflow-hidden">
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+      </div>
+
+      <CardHeader>
+        <CardTitle className="font-mono text-base">{member.name}</CardTitle>
+        <div className="space-y-1">
+          {member.role && <p className="text-xs font-bold text-primary">{member.role}</p>}
+          {member.position && <p className="text-xs text-muted-foreground line-clamp-2">{member.position}</p>}
+        </div>
+      </CardHeader>
+
+      <CardContent>
+        <div className="flex gap-2">
+          {member.linkedin && (
+            <a href={member.linkedin} target="_blank" rel="noopener noreferrer">
+              <Button size="icon" variant="outline" className="h-8 w-8 bg-transparent">
+                <Linkedin className="h-4 w-4" />
+              </Button>
+            </a>
+          )}
+          {member.website && (
+            <a href={member.website} target="_blank" rel="noopener noreferrer">
+              <Button size="icon" variant="outline" className="h-8 w-8 bg-transparent">
+                <Globe className="h-4 w-4" />
+              </Button>
+            </a>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 export default function TeamPage() {
   return (
     <main className="min-h-screen py-16 md:py-24">
@@ -166,6 +215,58 @@ export default function TeamPage() {
               <TeamMemberCard key={index} member={member} />
             ))}
           </div>
+        </div>
+
+        {/* Alumni Section */}
+        <div className="mb-20">
+          <div className="text-center mb-12">
+            <div className="inline-block mb-4">
+              <div className="caution-stripes h-2 w-24 opacity-60" />
+            </div>
+            <h2 className="text-3xl font-bold mb-4 font-mono">Alumni Hall of Fame</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Our alumni have gone on to make significant contributions in robotics, AI, and technology across the
+              globe. From PhD students at top universities to founders of innovative startups.
+            </p>
+          </div>
+
+          <Tabs defaultValue="2020" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 mb-8">
+              <TabsTrigger value="2020">2020</TabsTrigger>
+              <TabsTrigger value="2019">2019</TabsTrigger>
+              <TabsTrigger value="2018">2018</TabsTrigger>
+              <TabsTrigger value="2017">2017</TabsTrigger>
+              <TabsTrigger value="2016">2016</TabsTrigger>
+            </TabsList>
+            <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 mb-8">
+              <TabsTrigger value="2015">2015</TabsTrigger>
+              <TabsTrigger value="2014">2014</TabsTrigger>
+              <TabsTrigger value="2013">2013</TabsTrigger>
+              <TabsTrigger value="2012">2012</TabsTrigger>
+              <TabsTrigger value="2011">2011</TabsTrigger>
+            </TabsList>
+            <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 mb-8">
+              <TabsTrigger value="2010">2010</TabsTrigger>
+              <TabsTrigger value="2009">2009</TabsTrigger>
+              <TabsTrigger value="2008">2008</TabsTrigger>
+              <TabsTrigger value="2007">2007</TabsTrigger>
+              <TabsTrigger value="2006">2006</TabsTrigger>
+            </TabsList>
+
+            {[2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006].map(
+              (year) => (
+                <TabsContent key={year} value={year.toString()} className="mt-6">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {alumniData
+                      .filter((alumni) => alumni.batch === year)
+                      .map((member, index) => (
+                        <AlumniMemberCard key={index} member={member} />
+                      ))}
+                  </div>
+                </TabsContent>
+              ),
+            )}
+          </Tabs>
         </div>
 
         {/* Join CTA */}

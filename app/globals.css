@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'ASUS ROG';
+  src: url('/fonts/asus-rog.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     /* Light mode - Sketch paper aesthetic with blue tones */
@@ -12,7 +20,7 @@
     --popover: 240 2% 99%;
     --popover-foreground: 240 10% 20%;
     /* Changed primary from orange to cyan/blue */
-    --primary: 220 18% 50%;
+    --primary: 220 60% 35%;
     --primary-foreground: 240 2% 99%;
     /* Changed secondary from purple to deeper blue */
     --secondary: 240 15% 45%;
@@ -52,8 +60,8 @@
     --popover: 240 20% 18%;
     --popover-foreground: 240 10% 95%;
     /* Brighter cyan for dark mode primary */
-    --primary: 200 20% 70%;
-    --primary-foreground: 240 20% 15%;
+    --primary: 220 70% 50%;
+    --primary-foreground: 240 2% 99%;
     /* Electric blue for secondary */
     --secondary: 220 18% 60%;
     --secondary-foreground: 240 20% 15%;

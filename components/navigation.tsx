@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
@@ -27,14 +28,21 @@ export function Navigation() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo with mech styling */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative">
-              <div className="absolute -inset-1 bg-primary/20 blur-sm group-hover:bg-primary/30 transition-colors" />
-              <div className="relative mech-panel px-3 py-2 bg-card">
-                <span className="font-mono text-lg font-bold text-primary">ERC</span>
-              </div>
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <Image
+                src="/img/misc/logo.png"
+                alt="ERC Logo"
+                width={32}
+                height={32}
+                className="object-contain"
+                priority
+              />
             </div>
-            <span className="hidden sm:block font-bold text-foreground">Electronics & Robotics Club</span>
+            <div>
+              <span className="font-bold text-xl text-primary block" style={{ fontFamily: "'ASUS ROG', monospace" }}>ERC</span>
+              <span className="text-xs text-muted-foreground">Electronics & Robotics Club</span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
